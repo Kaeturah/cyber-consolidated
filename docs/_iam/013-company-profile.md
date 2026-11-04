@@ -8,7 +8,7 @@ summary: The departments, functions and locations that shape every access, devic
 updated: 2026-10-29
 permalink: /identity-before-detection/start-here/company-profile/
 headline: Six departments, and what each needs from IT.
-status_note: Departments are defined. One test identity now exists in the Via Wash test tenant; its department value needs correcting before group testing.
+status_note: Departments are defined. One test identity now exists in the Microsoft lab; its department value needs correcting before group testing.
 ---
 
 ## Why the organisation comes first
@@ -57,8 +57,8 @@ Customers sign in to the Via Wash app, not to the company’s Microsoft environm
 
 ## The first test identity
 
-I created **Sarah Eze** as a test identity in the Via Wash Entra test tenant. Sarah represents a new **Store Assistant** joining the business at the London - Stratford Branch. The account is a Member and is marked as an Employee; it is a test record, not a production employee.
+I created **Sarah Eze** as a test identity in the Microsoft lab. Sarah represents a new **Store Assistant** joining the business at the London - Stratford Branch. The account is a Member and is marked as an Employee; it is a test record, not a production employee.
 
 One detail needs correcting before this identity is used to test access: the account’s Department field currently says **Store Operations**, while Via Wash’s agreed department name is **Operations**. The branch belongs in Office location. I have recorded the discrepancy in the [user-creation walkthrough]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}), alongside the creation and user-list screenshots.
 
-The account has no group or directory-role assignments yet. That is expected at this point: the group design comes first. As other test identities are created, I’ll record the department, role, intended access and test result here, without treating the test accounts as real staff.
+No group or directory-role assignments were selected in the creation record. That is expected at this point: the group design comes first. As other test identities are created, I’ll record the department, role, intended access and test result here, without treating the test accounts as real staff.

@@ -1,36 +1,42 @@
 ---
 title: Start here
-headline: "Start here: how this project works"
+headline: "Start here: the business, the lab and the journey"
 short: Start here
 kind: topic
 topic: start-here
 order: 10
 status: Documented
-summary: What this project is, how it is organised, and how to use it as a study guide for building your own.
-updated: 2026-10-20
+summary: Meet Via Wash, understand the scope of the lab, and choose where to begin reading.
+updated: 2026-11-04
 permalink: /identity-before-detection/start-here/
 ---
+## What I’m building
 
-## What you are looking at
+Via Wash is a laundry pickup and delivery business in development. Its customer application was already being built when I started looking at the IT behind it: employee accounts, access, devices, support and security.
 
-Identity Before Detection is a hands-on project: building the IT and security environment for Via Wash, a laundry pickup and delivery business in development, inside a Microsoft test environment. The aim is to understand why each decision is made, not just which buttons to press.
+I’m using that business context to build and test an environment in a Microsoft lab. Sarah Eze is a test identity representing an Operations Store Assistant. The work is practical, but it is not a production customer deployment.
 
-## How it is organised
+## How to find your way around
 
-The project is split into **topics**. Each topic has an overview page explaining what it is about and why it comes at that point, and under it are the individual pages.
+The [project overview]({{ '/identity-before-detection/' | relative_url }}) brings the articles together. Start with the company and the environment, then follow the identity decisions into the practical build.
 
-1. **Start here.** The business, the plan and the people.
-2. **Preparing the Microsoft environment.** Getting the tenant and licence, then checking each service is actually ready. The E5 licence and the Intune groundwork are documented so far.
-3. **Designing identity and access.** Deciding who should have access to what, before building anything.
-4. **Identity lifecycle.** Joiners, movers and leavers: how access changes as people do.
-5. **Application security.** The Via Wash customer app, and the security work already built into it.
+- **Start here:** meet the business, read the overall plan and understand its six departments.
+- **Preparing the Microsoft environment:** the tenant, E5 trial and Intune groundwork.
+- **Designing identity and access:** naming, groups, access baselines and administrative access.
+- **Identity lifecycle:** how the business handles people joining, changing jobs and leaving.
+- **Building identity in Entra ID:** the actual accounts and, as the work progresses, groups and authentication.
+- **Application security:** the existing logging and detection work in the customer application.
 
-Everything else, from Entra ID and devices to on-premises IT, monitoring, incident response and IT Support & Operations, is on the [roadmap]({{ '/identity-before-detection/' | relative_url }}#roadmap). Those areas get their own pages only once I have actually done the work.
+These are reading topics. The [six technical stages]({{ '/identity-before-detection/' | relative_url }}#roadmap) describe the wider engineering journey, including devices, protection, hybrid infrastructure, monitoring and response. IT Support & Operations runs through that journey within the IT department.
 
-## Using it as a study guide
+## Where the work has reached
 
-If you are building something similar, follow the topics in order. Every step page answers the same four questions: what the step is, why it matters, what is done, and how to check it worked. Microsoft moves menus around often, so the pages focus on the outcome you need rather than an exact sequence of clicks.
+{{ site.data.project-progress.iam.summary }}
 
-## Reading the progress
+{{ site.data.project-progress.iam.next }} The [learning and build record]({{ '/identity-before-detection/learning-and-build-record/' | relative_url }}) connects the Learn topics, implementation, checks and next actions.
 
-Every page says plainly where it stands. **Written** means the work is done and backed by evidence. **Under way** means it has started but isn’t finished. **Not started** marks the design and lifecycle pages, which set out the thinking before any of it is built. Pages describing practical work only appear once that work has actually happened.
+## Reading the results
+
+Design notes explain decisions that still need implementation. Practical walkthroughs record what was configured, what I checked and the result. A successful account creation establishes a directory account; sign-in and application access need their own tests.
+
+The setup records call the tenant Cyber Consolidated. These pages use **Microsoft lab** for that environment and **Via Wash** for the business scenario; a separate Microsoft lab has not been verified in the current record.

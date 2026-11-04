@@ -14,9 +14,9 @@ headline: A real business, with its IT still to build.
 
 Via Wash collects people’s laundry and dry cleaning, cleans it, and brings it back. It is starting in London, with the aim of growing into more areas as it finds its feet.
 
-Customers deal with Via Wash through an app. They sign up, save their pickup and delivery addresses, choose the services they need and place an order. I started building that app in September 2026, before this documentation project began, so Via Wash wasn’t invented for a lab exercise. It is a business that genuinely needs the IT this project builds.
+Customers deal with Via Wash through an app. They sign up, save their pickup and delivery addresses, choose the services they need and place an order. I started building that app in September 2026, before this documentation project began, so the customer application and its requirements already existed when I began this IT journey.
 
-{% include quote.html text="Via Wash isn’t a company invented for a lab exercise. It is a business that genuinely needs the IT this project builds." %}
+
 
 ## A business is more than its app
 

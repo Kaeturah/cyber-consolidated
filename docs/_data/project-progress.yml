@@ -1,0 +1,12 @@
+iam:
+  recorded_on: 2026-10-29
+  latest_title: Creating Sarah’s Via Wash account
+  latest_url: /identity-before-detection/building-identity-in-entra-id/creating-a-user/
+  summary: Sarah’s account has been created in Entra. The Intune enrolment scope is saved; device enrolment and access tests are still ahead.
+  next: Inspect the existing groups, agree Sarah’s access, then configure and test membership.
+domain_email:
+  recorded_on: 2026-10-18
+  latest_title: Domain, mailbox and delivery checks
+  latest_url: /domain-and-email/getting-online/business-email/
+  summary: The custom domain serves this site and outbound business email has been tested. Inbound delivery and email authentication need fresh checks.
+  next: Recheck DKIM and DMARC against current DNS, then record an inbound delivery test.

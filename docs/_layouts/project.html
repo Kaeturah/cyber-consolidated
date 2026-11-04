@@ -4,75 +4,37 @@ layout: default
 {% assign docs = site[page.collection] | sort: "order" %}
 {% assign topics = docs | where: "kind", "topic" %}
 {% assign steps_all = docs | where: "kind", "page" %}
-
+{% assign snapshot = site.data.project-progress[page.collection] %}
+{% assign first_topic = topics | first %}
 <header class="page headline">
   <div>
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="{{ '/' | relative_url }}">Home</a></li>
-        <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
-        <li><span aria-current="page">{{ page.title }}</span></li>
-      </ol>
-    </nav>
-    <p class="kicker">Project{% if page.topic %} · {{ page.topic }}{% endif %}</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{{ '/' | relative_url }}">Home</a></li><li><a href="{{ '/projects/' | relative_url }}">Projects</a></li><li><span aria-current="page">{{ page.title }}</span></li></ol></nav>
+    <p class="kicker">{{ page.topic | default: 'Project' }}</p>
     <h1>{{ page.headline | default: page.title }}</h1>
   </div>
   <div>
     <p class="dek">{{ page.summary }}</p>
-    <p class="byline"><span>By {{ site.author }}</span><span>{{ topics | size }} topic{% if topics.size != 1 %}s{% endif %}</span>{% include step-counts.html steps=steps_all %}</p>
-    {% assign first_topic = topics | first %}
-    <p class="byline cta-line"><a class="more" href="{{ first_topic.url | relative_url }}">Start here</a>{% if page.roadmap %}&nbsp;&nbsp;&nbsp;<a class="more" href="#roadmap">See the roadmap</a>{% endif %}</p>
+    <p class="byline"><span>By {{ site.author }}</span></p>
+    <p class="intro-links"><a class="more" href="{{ first_topic.url | relative_url }}">Start here</a>{% if page.roadmap %}<a class="more" href="#roadmap">The six stages</a>{% endif %}</p>
   </div>
 </header>
-
-<div class="prose">
-{{ content }}
-</div>
-
-{% if page.route %}
-<section class="page section section--last" aria-labelledby="route-title">
-  <div class="section-head">
-    <div>
-      <p class="label">The route</p>
-      <h2 id="route-title">Where the project stands</h2>
-    </div>
-  </div>
-  {% include build-path.html %}
-</section>
+<div class="prose">{{ content }}</div>
+{% if snapshot %}
+<aside class="page project-snapshot" aria-label="Latest documented work">
+  <div><p class="label">Latest implementation record · {{ snapshot.recorded_on | date: '%-d %B %Y' }}</p><p>{{ snapshot.summary }}</p></div>
+  <div><p><strong>Next:</strong> {{ snapshot.next }}</p>{% if page.collection == "iam" %}<a class="more" href="{{ '/identity-before-detection/learning-and-build-record/' | relative_url }}">Learning and build record</a>{% else %}<a class="more" href="{{ snapshot.latest_url | relative_url }}">Read the recorded work</a>{% endif %}</div>
+</aside>
 {% endif %}
-
 <section class="page contents" aria-labelledby="contents-title">
-  <div class="section-head">
-    <div>
-      <p class="label">Contents</p>
-      <h2 id="contents-title">Every topic and step</h2>
-    </div>
-  </div>
+  <div class="section-head"><div><p class="label">Reading guide</p><h2 id="contents-title">Explore the work</h2></div></div>
   <ol class="topic-list">
-    {% for t in topics %}
-    {% assign t_steps = steps_all | where: "topic", t.topic %}
-    <li class="topic-block{% if t.current %} is-current{% endif %}">
-      <a class="topic-head" href="{{ t.url | relative_url }}">
-        <span class="chapter-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <span>
-          <span class="chapter-title"><span class="visually-hidden">Topic {{ forloop.index }}: </span>{{ t.title }}</span>
-          <span class="chapter-dek">{{ t.summary }}</span>
-        </span>
-        <span class="chapter-state">{% include progress.html doc=t %}</span>
-      </a>
-      {% if t_steps.size > 0 %}
-      <ol class="step-list">
-        {% assign tn = forloop.index %}
-        {% for s in t_steps %}
-        <li class="{% if s.status == 'Documented' or s.status == 'Needs validation' %}is-done{% endif %}">
-          <a href="{{ s.url | relative_url }}"><span class="step-n">{{ tn }}.{{ forloop.index }}</span><span class="step-title">{{ s.title }}</span><span class="step-state">{% include progress.html doc=s %}</span></a>
-        </li>
-        {% endfor %}
-      </ol>
-      {% endif %}
+    {% for topic in topics %}
+    {% assign topic_steps = steps_all | where: "topic", topic.topic %}
+    <li class="topic-block">
+      <a class="topic-head" href="{{ topic.url | relative_url }}"><span><span class="chapter-title">{{ topic.title }}</span><span class="chapter-dek">{{ topic.summary }}</span></span></a>
+      {% if topic_steps.size > 0 %}<ol class="step-list">{% for step in topic_steps %}<li><a href="{{ step.url | relative_url }}"><span class="step-title">{{ step.title }}{% if step.status == "Planned" %}<span class="reading-note"> · design note</span>{% endif %}</span></a></li>{% endfor %}</ol>{% endif %}
     </li>
     {% endfor %}
   </ol>
 </section>
-
 {% if page.roadmap %}{% include roadmap.html %}{% endif %}

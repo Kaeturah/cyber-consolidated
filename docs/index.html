@@ -1,69 +1,30 @@
 ---
 layout: default
 title: Cyber Consolidated
-description: IT, identity, cloud and security projects for real businesses, documented step by step with genuine screenshots and an honest status for every page.
+description: Franklin’s portfolio of IT support, identity, cloud and security projects, with the decisions, implementation and testing documented as the work develops.
 ---
-{% assign lead = site.pages | where: "slug", "identity-before-detection" | first %}
-{% assign lead_chapters = site.iam | where: "kind", "page" %}
-{% assign lead_topics = site.iam | where: "kind", "topic" | size %}
-
-<section class="page lead" aria-labelledby="lead-title">
-  <div class="lead-story">
-    <p class="kicker">Featured project · Identity and access management</p>
-    <h1 id="lead-title">Identity before detection.</h1>
-    <p class="dek">Designing identity and access for Via Wash, a laundry pickup and delivery business in development, then building devices, security, monitoring and incident response on top of it.</p>
-    <p class="byline"><span>By {{ site.author }}</span><span>{{ lead_topics }} topics</span>{% include step-counts.html steps=lead_chapters %}</p>
-    <a class="more" href="{{ '/identity-before-detection/start-here/' | relative_url }}">Start here</a>
-    &nbsp;&nbsp;&nbsp;
-    <a class="more" href="{{ lead.url | relative_url }}">See every topic</a>
+<section class="page portfolio-intro" aria-labelledby="portfolio-title">
+  <p class="kicker">Franklin · IT, cloud &amp; security</p>
+  <h1 id="portfolio-title">IT, cloud<br>&amp; security.</h1>
+  <div class="portfolio-intro-copy">
+    <p class="dek">I’m Franklin. Cyber Consolidated brings together the systems I build, the problems I work through and what I learn along the way.</p>
+    <p>Each project has its own starting point. The write-ups follow the decisions, configuration and tests, with screenshots from the work and room to keep building.</p>
+    <p class="intro-links"><a class="more" href="#projects-title">Explore the projects</a><a class="more" href="{{ '/about/' | relative_url }}">About me</a></p>
   </div>
-
-  <aside class="latest" aria-labelledby="latest-title">
-    <p class="label" id="latest-title">Latest from the journal</p>
-    <ol class="latest-list">
-      {% for post in site.posts limit:3 %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <time class="latest-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time>
-          <span class="latest-title">{{ post.title }}</span>
-          <span class="latest-summary">{{ post.summary }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ol>
-    <a class="more" href="{{ '/journal/' | relative_url }}">All journal entries</a>
-  </aside>
 </section>
-
-<section class="page section" aria-labelledby="route-title">
-  <div class="section-head">
-    <div>
-      <p class="label">Identity Before Detection · The route</p>
-      <h2 id="route-title">Where the project stands</h2>
-    </div>
-    <a class="more" href="{{ '/identity-before-detection/' | relative_url }}#roadmap">See the roadmap</a>
-  </div>
-  {% include build-path.html %}
-</section>
-
 <section class="page section" aria-labelledby="projects-title">
-  <div class="section-head">
-    <div>
-      <p class="label">Projects</p>
-      <h2 id="projects-title">Everything being built</h2>
-    </div>
-    <a class="more" href="{{ '/projects/' | relative_url }}">All projects</a>
-  </div>
+  <div class="section-head"><div><p class="label">The portfolio</p><h2 id="projects-title">Projects</h2></div><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></div>
   {% include project-list.html %}
 </section>
-
-<section class="page section section--last about-strip" aria-labelledby="about-title">
-  <div>
-    <p class="label">Who writes this</p>
-    <h2 id="about-title">Written by {{ site.author }}</h2>
-  </div>
-  <div>
-    <p>I learn by building real things. Each project here starts with a real need. The pages record what I decided, what I actually configured, how I tested it and what the screenshots do and don’t prove, and work I haven’t done yet stays on the roadmap.</p>
-    <p><a class="more" href="{{ '/about/' | relative_url }}">More about me and how I work</a>&nbsp;&nbsp;&nbsp;<a class="more" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-  </div>
+<section class="page section journal-front" aria-labelledby="journal-title">
+  <div><p class="label">The work as it develops</p><h2 id="journal-title">From the journal</h2><p>Short updates alongside the detailed project pages.</p><a class="more" href="{{ '/journal/' | relative_url }}">All entries</a></div>
+  <ol class="latest-list">
+    {% for post in site.posts limit:3 %}
+    <li><a href="{{ post.url | relative_url }}"><time class="latest-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time><span class="latest-title">{{ post.title }}</span><span class="latest-summary">{{ post.summary }}</span></a></li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="page section section--last about-strip" aria-labelledby="approach-title">
+  <div><p class="label">How I work</p><h2 id="approach-title">Follow the decisions, then the result.</h2></div>
+  <div><p>I’m learning across IT support, identity, cloud and security. A useful write-up explains the problem, why I chose an approach, what happened when I tried it and what I need to investigate next.</p><p><a class="more" href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
 </section>

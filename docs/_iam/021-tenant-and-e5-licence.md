@@ -7,7 +7,7 @@ status: In progress
 summary: Why I started the Microsoft 365 E5 trial, the problem getting it in, and assigning the first licence.
 updated: 2026-10-18
 permalink: /identity-before-detection/preparing-the-environment/tenant-and-e5-licence/
-headline: The environment is ready. Nothing is configured yet.
+headline: Opening the Microsoft lab
 ---
 
 ## Why I needed it
@@ -56,4 +56,4 @@ These are genuine captures from the setup. They will be added once each one has 
 
 ## What comes next
 
-With the licence in place, the next job is to check each service it includes. Intune is the first one I’ve documented, in [Microsoft Intune]({{ '/identity-before-detection/preparing-the-environment/intune-readiness/' | relative_url }}). Checking Entra ID, the identity service everything else in Via Wash depends on, is still to do and is on the [roadmap]({{ '/identity-before-detection/' | relative_url }}#roadmap-entra-id).
+With the licence in place, the next job is to check each service it includes. Intune is the first one I’ve documented, in [Microsoft Intune]({{ '/identity-before-detection/preparing-the-environment/intune-readiness/' | relative_url }}). The [Entra build]({{ '/identity-before-detection/building-identity-in-entra-id/' | relative_url }}) now records the first account; group access and authentication checks follow.

@@ -1,14 +1,14 @@
 {% assign plist = site.pages | where: "layout", "project" | sort: "order" %}
 <ol class="project-list">
   {% for p in plist %}
-  {% assign p_chapters = site[p.collection] | where: "kind", "page" %}
-  {% assign p_topics = site[p.collection] | where: "kind", "topic" | size %}
+  {% assign snapshot = site.data.project-progress[p.collection] %}
   <li>
     <a class="project-card" href="{{ p.url | relative_url }}">
-      <span class="kicker">Project {{ forloop.index }}{% if p.topic %} · {{ p.topic }}{% endif %}</span>
+      <span class="kicker">{% if p.topic %}{{ p.topic }}{% else %}Project{% endif %}</span>
       <span class="project-title">{{ p.title }}</span>
       <span class="project-summary">{{ p.summary }}</span>
-      <span class="byline"><span>{{ p_topics }} topic{% if p_topics != 1 %}s{% endif %}</span>{% include step-counts.html steps=p_chapters %}</span>
+      {% if snapshot %}<span class="project-latest">{{ snapshot.summary }}</span>{% endif %}
+      <span class="project-open">Explore the project <span aria-hidden="true">↗</span></span>
     </a>
   </li>
   {% endfor %}

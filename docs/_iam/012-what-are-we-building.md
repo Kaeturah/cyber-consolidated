@@ -27,7 +27,7 @@ Before anything can be built, there has to be somewhere to build it. [Preparing 
 
 ## Identity comes first
 
-Every later decision refers back to a person. Which department are they in? What should they reach? Should this account have admin rights at all? That is why the thinking starts with [Designing identity and access]({{ '/identity-before-detection/designing-identity-and-access/' | relative_url }}) and [Identity lifecycle]({{ '/identity-before-detection/identity-lifecycle/' | relative_url }}): who should have access to what, and how that access changes when people join, move and leave. The build in [Entra ID]({{ '/identity-before-detection/' | relative_url }}#roadmap-entra-id) follows from those decisions.
+Every later decision refers back to a person. Which department are they in? What should they reach? Should this account have admin rights at all? That is why the thinking starts with [Designing identity and access]({{ '/identity-before-detection/designing-identity-and-access/' | relative_url }}) and [Identity lifecycle]({{ '/identity-before-detection/identity-lifecycle/' | relative_url }}): who should have access to what, and how that access changes when people join, move and leave. The build in [Entra ID]({{ '/identity-before-detection/building-identity-in-entra-id/' | relative_url }}) has started with Sarah’s account and follows from those decisions.
 
 ## Then everything that rests on identity
 
@@ -40,7 +40,7 @@ Once Via Wash’s people and their access exist, the rest can be built on top:
 
 Two areas run alongside the rest: [IT Support & Operations]({{ '/identity-before-detection/' | relative_url }}#roadmap-it-support), a distinct workstream within IT, and [Application security]({{ '/identity-before-detection/application-security/' | relative_url }}) for the Via Wash customer app.
 
-These future areas are a direction, not a fixed structure. Each gets its own pages only once I have done the work, and the grouping may change as the project and my learning progress.
+The [six-stage roadmap]({{ '/identity-before-detection/' | relative_url }}#roadmap) gives these areas a consistent structure. It includes Stage 4, Hybrid identity and on-premises infrastructure. Articles are added as the design, implementation and tests develop.
 
 ## Honest limits of the lab
 

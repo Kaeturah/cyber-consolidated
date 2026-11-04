@@ -9,8 +9,6 @@ updated: 2026-10-20
 permalink: /identity-before-detection/designing-identity-and-access/access-baselines/
 ---
 
-{% include callout.html title="Not started yet" text="I haven’t done this step yet. This page explains the problem it solves and what I plan to do, and it will be rewritten with the real decisions, configuration and screenshots once the work happens." %}
-
 ## The problem
 
 Not all access is about departments. Everyone at Via Wash will need some things, such as email and company-wide information. Each department needs more on top. And now and then someone will need something unusual for a short time.

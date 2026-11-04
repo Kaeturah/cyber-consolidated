@@ -1,67 +1,37 @@
-# How to update the site
+# Updating Cyber Consolidated
 
-Everything in this `_templates` folder is ignored by the website build. These are copy-and-fill templates.
+The site builds from /docs on master with GitHub Pages and Jekyll. This folder and _legacy are excluded from the website, but their contents remain visible in the public GitHub repository. They must contain no private notes or secrets.
 
-## How a project is organised
+## Keep the story and progress consistent
 
-A project is a set of **topics**, and each topic has **steps** underneath it.
+- Edit the article in _iam or _domain_email. Preserve its permalink.
+- Update _data/project-progress.yml when a new practical result is established. Project cards, overviews and About reuse it.
+- Update _data/journey.yml when the technical scope or next action changes. It defines the six stages, including hybrid identity and on-premises infrastructure.
+- Keep the learning-and-build-record page aligned with the implementation. Record a Learn unit as complete only when its completion is established.
+- Add a dated journal entry for meaningful work. Do not backdate an unverified implementation.
 
-- A **topic** page (`kind: topic`) is the overview: why the topic matters and what it covers. The list of its steps appears automatically under "Explore this topic".
-- A **step** page (`kind: page`) is one piece of work: what it is, why it matters, what was done, how it was checked, and the screenshots.
+## Topics and stages
 
-Files are numbered so they sort in reading order. Topic 5 is `050-...`, and its steps are `051-...`, `052-...` and so on. The `order` field uses the same number.
+A topic groups related articles. The six technical stages describe the architecture; topic positions are not stage numbers.
 
-Identity Before Detection lives in `docs/_iam/`. Domain and Business Email lives in `docs/_domain_email/`.
+Each topic has kind: topic. Its articles use kind: page and the same topic slug. The order field sorts them. Previous and next links stay within that topic, so an unfinished identity sequence cannot silently send readers into application security.
 
-## Post a journal update (most common)
+Design notes use status: Planned. The other authoring values remain Documented, In progress and Needs validation. They are working metadata, not a count of completed technical controls. Use next_action and an optional next_action_url on the last available article to explain where work continues.
 
-1. Copy `journal-update.md` into `docs/_posts/`.
-2. Rename it `YYYY-MM-DD-short-title.md`, for example `2026-10-25-first-test-users-created.md`.
-3. Fill in the front matter between the `---` lines and write the update in Markdown.
-4. Commit and push. GitHub builds the page within a minute or two, and it appears on the front page and in the Journal automatically.
+## Evidence
 
-## Write up a step you have done
+Publish only approved screenshots, preserving the original pixels and redactions. Store them in assets/evidence with a clear descriptive name and date. Add their actual width and height to _data/evidence.json to reserve layout space.
 
-Open the step’s file and replace the "Not started yet" note and placeholder sections with what actually happened. Then update the front matter:
+Use evidence.html with image, title and alt. Write one useful caption. Explain test outcomes and limitations in the article; avoid repeating an assessment form below every image. Without an approved image, the include displays a compact placeholder.
 
-- `status`: one of `Documented`, `In progress`, `Needs validation`, `Planned`
-- `updated`: today’s date, `YYYY-MM-DD`
-- `headline` (optional): a magazine-style headline, in quotes
+The image viewer supports fit, actual size, keyboard close and return to the original reading position. The image link remains usable without JavaScript.
 
-The site shows these as plain words: `Documented` is “Written 20 Oct 2026”, `In progress` is “Under way”, `Needs validation` is “Written …, under review”, and `Planned` is “Not started”. The topic marked `current: true` shows as “Up next” on the route; move that line when a stage is finished.
+## Content checks
 
-## Add a new step
+Keep the six departments consistent: Management, Finance, HR, Operations, Delivery Team and IT. Security and cloud functions belong within IT.
 
-Copy `chapter.md` into the project’s folder, give it the next number in its topic (e.g. `057-...` and `order: 57`), set `topic` to the topic’s slug, and fill it in. Previous and next links, the topic’s step list and the contents page all update automatically.
+Use Microsoft lab for the environment and Via Wash for the business scenario. The records call the setup tenant Cyber Consolidated; a separate Via Wash tenant has not been verified. Confirm the directory in the portal before adding a definitive tenant inventory.
 
-## Add a screenshot
+A document's updated date records an editorial update. It does not establish a fresh tenant test. Keep the actual configuration and capture dates in the narrative.
 
-1. Redact it first: tenant and subscription IDs, names, emails, billing, phone numbers, addresses, personal inbox details.
-2. Save it in `docs/assets/evidence/` with a clear name, for example `vw-intune-001-device-overview.png`.
-3. In the step, replace the placeholder’s `source=...` with `image=` and `alt=`:
-
-```
-{% raw %}{% include evidence.html title="Device overview showing zero devices" where="Microsoft Intune admin centre · Devices" image="/assets/evidence/vw-intune-001-device-overview.png" alt="Intune device overview with 0 devices on every platform" shows="Windows, Apple mobile, macOS, Android and Linux, each with 0 devices." proves="The starting point: nothing was enrolled at the time of capture." %}{% endraw %}
-```
-
-The `alt` text is read aloud by screen readers. Describe what the image shows. Figures are numbered automatically.
-
-## Add a pull quote
-
-```
-{% raw %}{% include quote.html text="A strong sentence from the page." %}{% endraw %}
-```
-
-## Add a new project
-
-1. In `_config.yml`, add the project under `collections:` and add a `defaults` block for it (copy the `domain_email` one and change the names).
-2. Create a folder `docs/_<collection>/` with at least one topic (`kind: topic`) and its steps.
-3. Create a landing page `docs/<project-slug>/index.html` with `layout: project`, `collection`, `slug`, `title`, `topic`, `summary` and `order`.
-
-The project then appears on the front page and the Projects page automatically.
-
-## Writing rules
-
-- Never describe planned work as done. A licence or a menu option isn’t a working control.
-- Use only genuine, redacted screenshots.
-- Department names are fixed: Management, Finance, HR, Operations, Delivery Team, IT.
+Before publishing, check front matter and Liquid syntax, duplicate output paths, internal links and anchors, image paths, keyboard navigation, narrow layouts and the GitHub Pages build.

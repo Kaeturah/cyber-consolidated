@@ -11,8 +11,6 @@ permalink: /identity-before-detection/identity-lifecycle/
 short: Lifecycle
 ---
 
-{% include callout.html title="Not started yet" text="This topic sets out the lifecycle design. Each step will be written up once the design is agreed and tested." %}
-
 ## Why access has to keep changing
 
 Getting someone’s access right on their first day is only the start. People change roles, take on extra responsibilities and eventually leave, and access that was right six months ago can be wrong today.

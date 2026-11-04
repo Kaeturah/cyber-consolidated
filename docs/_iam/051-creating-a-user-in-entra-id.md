@@ -1,56 +1,74 @@
 ---
 title: Creating a user in Entra ID
-headline: Sarah’s first day at Stratford
+headline: Creating Sarah’s Via Wash account
 kind: page
 topic: building-identity-in-entra-id
 order: 51
 status: Needs validation
-summary: I created a Via Wash test user and followed the details from the HR scenario into Entra. The record is there; the onboarding process still needs work.
-updated: 2026-10-29
+summary: Sarah is joining Operations as a Store Assistant at Stratford. I used that scenario to create her Entra account and check the resulting directory record.
+updated: 2026-11-04
 permalink: /identity-before-detection/building-identity-in-entra-id/creating-a-user/
+next_action: "Groups and access continue this story. The next practical task is to inspect the existing groups and define what Sarah should receive. An Operations membership test has not been recorded yet."
+next_action_url: /identity-before-detection/learning-and-build-record/
 ---
+## Sarah joins the Stratford branch
 
-## The HR request
+When a new Store Assistant joins Via Wash, IT needs more than a name. The account has to identify the person and record the job and location that will shape their access.
 
-When a new person joins Via Wash, HR needs to tell IT who they are, what job they are doing and where they will work. IT turns that request into an account, then makes sure the account receives only the access and tools needed for that job.
+I used **Sarah Eze** as a lab identity for this scenario: a Store Assistant working at **London - Stratford Branch** in **Operations**. This walkthrough covers the account itself. Access, authentication and device preparation follow as separate parts of her onboarding.
 
-I used **Sarah Eze** as a test identity for that scenario and created her account in the Via Wash test tenant. Sarah is a test user, not a production employee. The screenshots below follow the account through the actual Entra creation flow.
+## Choosing the sign-in and display names
 
-## The account I created
+In Entra’s **Create new user** flow, I entered `sarah.eze` as the user principal name, or UPN, and **Sarah Eze** as the display name. The UPN is the sign-in identifier; the display name is what colleagues see.
 
-On the **Basics** page, I entered `sarah.eze` as the sign-in name and **Sarah Eze** as the display name. The tenant part of the UPN is redacted in the screenshot. The display name is what colleagues will see; the UPN is what Sarah will use to sign in. An email-shaped sign-in name does not prove that a mailbox exists. I left the mail nickname derived from the UPN, kept the account enabled and selected Entra’s auto-generated password option. The password itself is masked and is not recorded here.
+I kept the mail nickname derived from the UPN, left the account enabled and used the auto-generated password option. The tenant part of the name is redacted and the password remains masked. Creating an email-shaped sign-in name does not create or verify a mailbox.
 
-{% include evidence.html title="Basics · Sarah’s sign-in and display names" where="Via Wash test tenant · Create new user · Basics" image="/assets/evidence/vw-entra-001-create-user-basics-2026-10-29.png" alt="Create new user Basics tab for test identity Sarah Eze. The UPN tenant domain is redacted and the generated password is masked." shows="The UPN begins sarah.eze, the display name is Sarah Eze, the password is auto-generated and the account is enabled." proves="The Basics details entered for this test user; it does not prove that Sarah signed in or that a mailbox exists." %}
+{% include evidence.html image="/assets/evidence/vw-entra-001-create-user-basics-2026-10-29.png" title="Sarah’s sign-in name, display name and initial account settings." alt="Create new user Basics tab for Sarah Eze. The UPN begins sarah.eze, its tenant domain is redacted, the password is masked and auto-generated, and the account is enabled." %}
 
-On **Properties**, I set Sarah’s user type to **Member**, because she represents an internal Via Wash employee. Her job title is **Store Assistant**, the company name is **Via Wash**, the employee type is **Employee**, and the test employee ID is `VW-EMP-001`. I left the hire date and manager blank rather than making up HR details.
+## Recording her place in Via Wash
 
-The branch is recorded as **London - Stratford Branch** under **Office location**. It is a place where Operations work happens, not another department. There is one value I need to fix: I entered **Store Operations** in the Department field, but the agreed business department is **Operations**. I have not changed the Entra account, so the screenshot records what was actually saved. I need to correct that value before using Sarah to test department-based group membership.
+On **Properties**, I selected **Member** because Sarah represents an employee within the organisation. I entered **Store Assistant** as the job title, **Via Wash** as the company, **Employee** as the employee type and `VW-EMP-001` as the test employee ID.
 
-{% include evidence.html title="Properties · the employee record" where="Via Wash test tenant · Create new user · Properties" image="/assets/evidence/vw-entra-002-create-user-properties-2026-10-29.png" alt="Properties tab showing Sarah Eze as a Member and Employee, Store Assistant at Via Wash, department Store Operations, employee ID VW-EMP-001, and London - Stratford Branch as office location." shows="The workforce attributes entered for the test identity. The hire date and manager are blank." proves="These values were entered in the user profile; the department value needs to be corrected to Operations before group-rule testing." %}
+I put **London - Stratford Branch** in **Office location**. Sarah belongs to Operations wherever she works; the branch describes her location. I left the manager and hire date blank because those details had not been established.
 
-## What happened to access?
+The capture also records a mistake: I entered **Store Operations** in the Department field. The department name in the business model is **Operations**. That value still needs a documented correction before it is used in a department-based membership rule.
 
-The **Assignments** tab lets IT add a new account to existing groups or assign directory roles and administrative units. Sarah had none selected. That was the right result for this first pass: we have not designed and created the Via Wash groups yet, so there was no approved Operations group to assign.
+{% include evidence.html image="/assets/evidence/vw-entra-002-create-user-properties-2026-10-29.png" title="The employee profile, including the Department value that needs correcting to Operations." alt="Sarah Eze’s Properties: Member, Store Assistant, Via Wash, Department Store Operations, employee ID VW-EMP-001, Employee, and office location London - Stratford Branch. Hire date and manager are blank." %}
 
-The outcome also shows why filling in a department is not enough. Later, a membership rule or onboarding workflow can connect agreed employee attributes to the right groups. Until that rule exists and is tested, Sarah does not automatically receive department access just because her profile says Store Operations—or Operations.
+## Keeping access as a separate decision
 
-{% include evidence.html title="Assignments · no groups or roles selected" where="Via Wash test tenant · Create new user · Assignments" image="/assets/evidence/vw-entra-003-create-user-assignments-2026-10-29.png" alt="Assignments tab states No assignments to display. Add administrative unit, Add group and Add role are available." shows="No group, directory role or administrative unit was selected during creation." proves="The creation workflow made no assignments on this screen; it does not test group rules or access elsewhere." %}
+The **Assignments** tab offered group, directory-role and administrative-unit assignments. I left them empty for this account creation.
 
-## Review, create, then check the result
+A Store Assistant should receive access appropriate to that job, so there needs to be a decision about the required resources before an access group is assigned. Department and job title can inform a membership rule later, but entering those values alone does not grant access.
 
-I checked the values on **Review + create** and submitted the account. Entra confirmed that Sarah Eze was created, and the Users list then showed her as a Member. That proves the test account exists in the Via Wash tenant. I have not yet tested a sign-in, application access, group membership, device enrolment or app deployment for Sarah.
+{% include evidence.html image="/assets/evidence/vw-entra-003-create-user-assignments-2026-10-29.png" title="No groups or directory roles were selected during account creation." alt="The Assignments tab displays No assignments to display, with options to add a group, role or administrative unit." %}
 
-{% include evidence.html title="Review + create · the values before submission" where="Via Wash test tenant · Create new user · Review + create" image="/assets/evidence/vw-entra-004-create-user-review-2026-10-29.png" alt="Review + create page summarising Sarah Eze's UPN with the tenant portion redacted, Member account type, job title, company, department, employee ID and Stratford Branch location. No assignments are listed." shows="The final account details and empty assignment sections before selecting Create." proves="The form was ready for submission; the success notification below confirms creation." %}
+## Checking that Entra created the account
 
-{% include evidence.html title="Entra confirms that Sarah Eze was created" where="Via Wash test tenant · Create new user · confirmation notification" image="/assets/evidence/vw-entra-005-create-user-success-2026-10-29.png" alt="Microsoft Entra notification: Successfully created user. Successfully created user Sarah Eze." shows="A successful user-creation confirmation." proves="Entra accepted the create request; it does not demonstrate sign-in or access." %}
+I reviewed the details, selected **Create** and received Entra’s success notification. I then checked **All users**, where Sarah appeared as a **Member**.
 
-{% include evidence.html title="Sarah appears in All users" where="Via Wash test tenant · Users · All users" image="/assets/evidence/vw-entra-006-user-list-2026-10-29.png" alt="All users list with Sarah Eze shown as a Member; her UPN and another user's details are redacted." shows="Sarah Eze appears in the tenant’s user list as a Member." proves="The account object is present in the directory at capture time; no sign-in or application-access test is shown." %}
+{% include evidence.html image="/assets/evidence/vw-entra-006-user-list-2026-10-29.png" title="Sarah Eze appears in All users as a Member after creation." alt="Entra All users list showing Sarah Eze as a Member. The tenant portion of her UPN and the unrelated account are redacted." %}
 
-The supplied screenshots have the tenant domain, password and unrelated account details masked. I have kept those redactions intact. Sarah and `VW-EMP-001` are the test identity used for this Via Wash scenario.
+<details class="supporting-evidence" markdown="1">
+<summary>View the review screen and creation confirmation</summary>
 
-## The next onboarding step
+{% include evidence.html image="/assets/evidence/vw-entra-004-create-user-review-2026-10-29.png" title="The final review before submitting Sarah’s account." alt="Review and create shows Sarah’s account and employee details, including Department Store Operations and no selected assignments. Tenant information and password are masked." %}
 
-The immediate correction is to set Sarah’s Department to **Operations** in Entra and capture that corrected value. Then I can design the department and job groups, decide whether dynamic membership is appropriate, and test what Sarah receives. Only after identity and membership are right can I follow her through the next parts of the first-day scenario: authentication, a managed device, and the applications an Operations Store Assistant needs.
+{% include evidence.html image="/assets/evidence/vw-entra-005-create-user-success-2026-10-29.png" title="Entra confirms that Sarah Eze was successfully created." alt="Microsoft Entra notification stating Successfully created user Sarah Eze." %}
 
-The walkthrough follows Microsoft Learn’s [Create a new user in Microsoft Entra ID](https://learn.microsoft.com/en-us/training/modules/manage-security-controls-identity-access/5-create-new-user) unit in the 51-unit **Manage security controls for identity and access** module. The next related unit is [Secure Microsoft Entra groups](https://learn.microsoft.com/en-us/training/modules/manage-security-controls-identity-access/6-secure-microsoft-entra-groups). I reviewed the user-creation concepts, but the module knowledge-check result is still unrecorded. The wider decisions belong in the [Via Wash identity and access design]({{ '/identity-before-detection/designing-identity-and-access/' | relative_url }}).
+</details>
 
+The result is an account in the directory. These captures do not establish a successful sign-in, application access, device enrolment or app installation; those checks belong to the next parts of the build.
+
+## What I’m carrying into the group work
+
+The Department correction is one immediate action. Alongside it, I need to inspect the existing groups and decide what a Store Assistant should receive. An assigned membership test can be performed independently of a department rule; automatic membership will require consistent attributes and its own validation.
+
+The next write-up will follow those decisions into configuration and testing when the work is recorded. The [learning and build record]({{ '/identity-before-detection/learning-and-build-record/' | relative_url }}) keeps the learning progress and practical results together.
+
+<details class="reference-note" markdown="1">
+<summary>Learning references</summary>
+
+The related Microsoft Learn units are [Create a new user in Microsoft Entra ID](https://learn.microsoft.com/en-us/training/modules/manage-security-controls-identity-access/5-create-new-user) and [Secure Microsoft Entra groups](https://learn.microsoft.com/en-us/training/modules/manage-security-controls-identity-access/6-secure-microsoft-entra-groups). The user concepts have been discussed; a knowledge-check result has not been recorded.
+
+</details>

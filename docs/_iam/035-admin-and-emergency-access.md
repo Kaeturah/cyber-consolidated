@@ -9,8 +9,6 @@ updated: 2026-10-20
 permalink: /identity-before-detection/designing-identity-and-access/admin-and-emergency-access/
 ---
 
-{% include callout.html title="Not started yet" text="I haven’t done this step yet. This page explains the problem it solves and what I plan to do, and it will be rewritten with the real decisions, configuration and screenshots once the work happens." %}
-
 ## The problem
 
 Administrator accounts can change the environment itself. That makes them the most valuable target an attacker can take, and the most damaging account to get wrong.

@@ -1,0 +1,14 @@
+{% assign sections = include.html | split: '<h2 id="' %}
+{% if sections.size > 3 %}
+<nav class="measure article-contents" aria-label="On this page">
+  <p class="label">On this page</p>
+  <ul>
+    {% for section in sections offset:1 %}
+    {% assign heading = section | split: '</h2>' | first %}
+    {% assign heading_id = heading | split: '"' | first %}
+    {% assign heading_text = heading | remove_first: heading_id | remove_first: '">' | strip_html %}
+    <li><a href="#{{ heading_id | escape }}">{{ heading_text | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

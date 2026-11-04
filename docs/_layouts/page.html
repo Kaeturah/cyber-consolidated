@@ -11,6 +11,7 @@ layout: default
       {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
     </div>
   </header>
+  {% include article-contents.html html=content %}
   <div class="prose">
 {{ content }}
   </div>

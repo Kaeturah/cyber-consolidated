@@ -1,4 +1,16 @@
-{% assign fig_n = fig_n | plus: 1 %}{% if include.image %}{% assign fig_src = include.image | relative_url %}{% else %}{% assign fig_src = include.preview %}{% endif %}<figure class="fig" data-fig>
-<div class="fig-frame">{% if fig_src %}<a href="{{ fig_src }}" aria-label="Open full-size screenshot: {{ include.title | escape }}"><img src="{{ fig_src }}" alt="{{ include.alt | default: include.title | escape }}" loading="lazy"></a>{% unless include.image %}<span class="fig-preview-tag">Preview only · not yet approved</span>{% endunless %}<span class="fig-open" aria-hidden="true">Click to enlarge</span>{% else %}<div class="fig-pending"><p class="fig-pending-where">{{ include.where | default: "Screenshot" }}</p><p class="fig-pending-note">Screenshot being redacted before publication</p></div>{% endif %}</div>
-<figcaption><span class="fig-num">{{ include.label | default: "Fig." }}{% unless include.label %} {{ fig_n }}{% endunless %}</span><span class="fig-title">{{ include.title }}</span>{% if include.shows %}<div class="fig-notes"><p><b>Shows</b>{{ include.shows }}</p><p><b>What it proves</b>{{ include.proves }}</p></div>{% endif %}</figcaption>
+{% assign fig_n = fig_n | plus: 1 %}
+{% assign fig_src = nil %}
+{% if include.image %}{% assign fig_src = include.image | relative_url %}{% endif %}
+{% assign dimensions = site.data.evidence[include.image] %}
+<figure class="fig{% unless fig_src %} fig--pending{% endunless %}">
+  {% if fig_src %}
+  <div class="fig-frame">
+    <a href="{{ fig_src }}" data-evidence-image aria-label="Enlarge screenshot: {{ include.title | escape }}">
+      <img src="{{ fig_src }}" alt="{{ include.alt | default: include.title | escape }}"{% if dimensions %} width="{{ dimensions.width }}" height="{{ dimensions.height }}"{% endif %} loading="lazy" decoding="async">
+    </a>
+  </div>
+  {% else %}
+  <div class="fig-pending"><p><strong>Screenshot to add:</strong> {{ include.where | default: 'implementation evidence' }}. An approved image is not published here yet.</p></div>
+  {% endif %}
+  <figcaption><span class="fig-title">{{ include.caption | default: include.title }}</span>{% if fig_src %} <span class="fig-hint">Select the image to enlarge it.</span>{% endif %}</figcaption>
 </figure>

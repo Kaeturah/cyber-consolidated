@@ -5,40 +5,33 @@ kind: topic
 topic: preparing-the-environment
 order: 20
 status: In progress
-summary: Getting a tenant and the Microsoft 365 E5 licence, then checking each service before building on it. The licence is in place and Intune has been checked; the other services haven’t been checked yet.
-updated: 2026-10-20
+summary: Establishing the tenant and licence, then checking what each service needs before it becomes part of the Via Wash build.
+updated: 2026-11-04
 permalink: /identity-before-detection/preparing-the-environment/
 short: Environment
-current: true
 ---
-
 ## Somewhere to build
 
-Before Via Wash can have users, groups, devices or security policies, it needs a Microsoft environment of its own: a **tenant**. A tenant is an organisation’s own space in Microsoft’s cloud, with its own directory of users and its own settings, kept separate from anyone else’s. For this project it is the Cyber Consolidated tenant.
+Via Wash’s staff identities and device controls need a Microsoft tenant: a directory and administrative space for users, settings and services. I use a Microsoft lab for this work. Its setup was recorded under Cyber Consolidated; Via Wash supplies the business scenario.
 
-## Why a licence isn’t the same as being ready
+The tenant is the starting point. The next question is which services are available, what state they are in and what needs configuring before an employee can use them.
 
-The Microsoft 365 E5 licence switches on a long list of capabilities: Entra ID features such as Conditional Access and Privileged Identity Management, Intune for devices, Defender for endpoints and email, and Purview for audit and compliance.
+## What the E5 trial established
 
-When I added the licence, it was tempting to treat the environment as ready. But a licence only makes those services *available*. It doesn’t tell me whether each one opens, whether it is healthy, or what state it starts in. I’ve already seen the gap between the two. The Intune dashboard looked healthy, but it also showed zero enrolled devices and an MDM user scope set to None. Nothing was wrong, but nothing was ready either.
+I added Microsoft 365 E5 through the admin centre and assigned the first licence. The [tenant and E5 page]({{ '/identity-before-detection/preparing-the-environment/tenant-and-e5-licence/' | relative_url }}) records that setup and the trial’s recorded end date of **16 November 2026**.
 
-So this topic has two halves:
+Each service still needs its own prerequisites, settings and practical checks. Current subscription and billing state must be checked in the admin centre; the setup captures are historical records.
 
-1. **Get the tenant and the licence.**
-2. **Check each service in turn.** Open it, confirm it works, and record its starting state before changing anything.
+## The checks already recorded
 
-{% include callout.html title="If you’re following along" text="Don’t stop at the licence. Open each service it includes, check it works, and screenshot its starting state before you change anything. That starting point is your evidence later, and it often shows problems early, like a warning or a setting that isn’t what you expected." %}
+The [Intune walkthrough]({{ '/identity-before-detection/preparing-the-environment/intune-readiness/' | relative_url }}) records the starting dashboard, a dedicated test group and a saved MDM user scope limited to that group. Enrolment and policy tests are the next device-management steps.
 
-## Where things stand
+The identity build has also started: [Sarah’s account]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}) was created in Entra. Group access, first sign-in and authentication controls still need to be checked.
 
-| Service | What gets checked | Status |
-|---|---|---|
-| Tenant and E5 licence | Licence active and assigned | Written |
-| Entra ID | Tenant details, admin roles, sign-in and audit logs | Not started |
-| Intune | Starting point, test group, automatic enrolment scope | Under way |
-| Defender | Portals, onboarding options, alerts | Not started |
-| Audit logs and Azure | Audit logging, Azure subscription for later stages | Not started |
+## What needs checking next
 
-## What it makes possible
+For identity, I need to inspect the existing groups and establish the access Sarah’s role requires. For devices, I need a suitable Windows test machine and a successful enrolment before testing settings, compliance and applications.
 
-So far only Intune has been checked, and its device enrolment is still to do. The other services will be checked before any work depends on them, so the build starts on solid ground.
+Defender setup and central monitoring have not been recorded yet. Their availability and prerequisites will be checked before use. Microsoft Sentinel also needs a separate Azure subscription and cost assessment.
+
+Each service’s work belongs in its own walkthrough. The [six-stage roadmap]({{ '/identity-before-detection/' | relative_url }}#roadmap) shows how they connect.

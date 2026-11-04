@@ -1,0 +1,40 @@
+- number: 1
+  title: Identity and access
+  id: roadmap-entra-id
+  purpose: Establish who works at Via Wash, what their job requires and how their access changes over time. This gives later device policies and investigations a person and a purpose to refer to.
+  recorded: Sarah’s Entra account is created. Department access, group membership and sign-in protection still need to be built and tested.
+  next: Inspect the existing groups, agree an access requirement and test the membership that supports it.
+  link: /identity-before-detection/building-identity-in-entra-id/
+  link_text: Read the identity work
+- number: 2
+  title: Endpoint and device management
+  id: roadmap-intune
+  purpose: Give employees a suitable Windows device with the settings and applications their role needs. Identity and group design determine who receives those assignments.
+  recorded: Intune has been inspected and a limited MDM user scope saved. A device has not yet been enrolled or tested against configuration and compliance policies.
+  next: Confirm a suitable test device and licence, enrol it, and check the resulting device record before deploying policies or apps.
+  link: /identity-before-detection/preparing-the-environment/intune-readiness/
+  link_text: Read the Intune groundwork
+- number: 3
+  title: Endpoint and email security
+  id: roadmap-defender
+  purpose: Protect the endpoints and mail services in use, then examine the alerts they produce. Protection and investigation depend on knowing the identity, device and service involved.
+  recorded: Defender configuration and protection tests are not yet recorded. Email protection depends on the mail service actually used in the lab.
+  next: Check licensed capabilities and prerequisites, choose a safe test, and record the protection and alert results.
+- number: 4
+  title: Hybrid identity and on-premises infrastructure
+  id: roadmap-hybrid
+  purpose: Build the Windows Server, Active Directory Domain Services, Windows client and networking foundations used in many companies. Then assess how those identities can connect to Entra ID.
+  recorded: This is a required stage of the project. Server, client and synchronisation work has not been implemented or tested in the available record.
+  next: Confirm hardware, virtual machines and licensing. Build a small AD lab, then evaluate Entra Connect Sync or another suitable approach. Record any part that must remain a design because the lab cannot support it.
+- number: 5
+  title: Monitoring and detection
+  id: roadmap-monitoring
+  purpose: Bring useful identity, device and application activity together, establish normal behaviour and test whether suspicious activity is detected.
+  recorded: The customer application has an existing authentication-logging write-up. Central log collection and detection testing are still ahead. Sentinel requires its own Azure and cost assessment.
+  next: Choose available telemetry, define a detection with an expected result, and test it with controlled activity.
+- number: 6
+  title: Security operations and incident response
+  id: roadmap-incident-response
+  purpose: Follow an alert through investigation, scope, containment and recovery. Earlier stages supply the accounts, devices, logs and access decisions needed to explain what happened.
+  recorded: No completed incident-response scenario is recorded yet.
+  next: Run a safe scenario, trace the affected identity and resources, and document the response and lessons learned.

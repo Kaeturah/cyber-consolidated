@@ -9,8 +9,6 @@ updated: 2026-10-20
 permalink: /identity-before-detection/identity-lifecycle/leavers/
 ---
 
-{% include callout.html title="Not started yet" text="I haven’t done this step yet. This page explains the problem it solves and what I plan to do, and it will be rewritten with the real decisions, configuration and screenshots once the work happens." %}
-
 ## The problem
 
 Disabling an account feels like the end of the job, but it often isn’t. A session that was already signed in can keep working for a while. An admin account, an app permission or a device can all outlive the main account if nobody deals with them. A leaver’s access has to be removed properly, not just switched off.

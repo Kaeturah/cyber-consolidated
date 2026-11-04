@@ -9,8 +9,6 @@ updated: 2026-10-20
 permalink: /identity-before-detection/designing-identity-and-access/naming-conventions/
 ---
 
-{% include callout.html title="Not started yet" text="I haven’t done this step yet. This page explains the problem it solves and what I plan to do, and it will be rewritten with the real decisions, configuration and screenshots once the work happens." %}
-
 ## The problem
 
 Names turn up everywhere: in the admin centres, in sign-in logs and in alerts. When an alert says an account did something unusual, I want the name alone to tell me whether it’s an everyday account or an admin account, and which department it belongs to. Without a convention, every investigation starts with “what is this?”.

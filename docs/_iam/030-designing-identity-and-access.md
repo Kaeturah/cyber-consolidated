@@ -5,13 +5,11 @@ kind: topic
 topic: designing-identity-and-access
 order: 30
 status: Planned
-summary: "Before any account is created: the principles, identity types, naming, groups and access levels that the Entra ID build will follow."
+summary: "The principles, identity types, naming, groups and access levels shaping the Entra build. Sarah’s first account gives those decisions a practical starting point."
 updated: 2026-10-29
 permalink: /identity-before-detection/designing-identity-and-access/
 short: Design
 ---
-
-{% include callout.html title="Not started yet" text="This topic sets out the design questions I need to answer. Each step will be written up as I make the decisions." %}
 
 ## The problem with creating accounts first
 

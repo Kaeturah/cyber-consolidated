@@ -1,30 +1,35 @@
 ---
 title: About
 eyebrow: About this site
-summary: Cyber Consolidated is where I build real environments and document them honestly, from the first decision to the last test.
-description: About Cyber Consolidated and how its projects are built and documented.
+summary: I’m Franklin. This is where I bring together my work across IT support, identity, cloud and security.
+description: About Franklin, Cyber Consolidated and the projects documented here.
 nav: about
 ---
-
 ## Hello, I’m Franklin
 
-I’m building my skills across IT support, identity, cloud and security, and I learn best by building real things. This site is where those builds are recorded properly: what I set out to do, why I made each decision, what I actually configured, how I tested it, and what I would do differently.
+I’m building my skills across IT support, identity, cloud and security. I learn by working through a problem, trying an approach and checking what actually happens.
+
+Cyber Consolidated gives that work a home. I want someone reading a project to understand the business need, the decisions I made and the result, including the parts that still need work.
 
 ## Why “consolidated”
 
-Most of what I learn arrives in pieces: a course module here, a lab there, a fix found at two in the morning. Cyber Consolidated brings those pieces together into complete projects, each with a clear story from start to finish.
+A course explains one concept. A support problem reveals another. Building an application raises a different set of questions. Here I bring those pieces together into projects I can keep developing.
 
-## How the work is documented
+[Identity Before Detection]({{ '/identity-before-detection/' | relative_url }}) uses Via Wash, a laundry pickup and delivery business in development, as its business context. Its customer application predates this IT project. The employee identities and infrastructure are being built in a Microsoft lab.
 
-- **Real environments.** Projects run in genuine test environments and are tied to a real business need wherever possible. Via Wash, the business behind [Identity Before Detection]({{ '/identity-before-detection/' | relative_url }}), is a business in development, not an invented company.
-- **Evidence before claims.** Every page carries a status. Work is only marked complete when evidence supports it, and a written plan is labelled as a plan, not as work done.
-- **Genuine screenshots only.** Screenshots come straight from the environment and are redacted before publishing. Nothing is mocked up to look finished.
-- **Limits stated plainly.** A licence or a visible menu option isn’t a working control, and the pages say so.
-- **Private details stay private.** Tenant and subscription IDs, account names, billing and contact details are never published.
+[Domain and Business Email]({{ '/domain-and-email/' | relative_url }}) is a separate project about bringing Cyber Consolidated online: the domain, GitHub Pages and the business mailbox. Other projects will have their own place here as I choose to publish them.
 
-## What I am working on
+## Where the work has reached
 
-There are two [projects]({{ '/projects/' | relative_url }}) so far. The main one is [Identity Before Detection]({{ '/identity-before-detection/' | relative_url }}): the Microsoft environment is being prepared, with the E5 licence in place and Intune partly set up, and the identity design and lifecycle plans are written. Building identity in Entra ID hasn’t started yet. The other, [Domain and Business Email]({{ '/domain-and-email/' | relative_url }}), records how this site got its own domain and mailbox. The [journal]({{ '/journal/' | relative_url }}) has the latest progress.
+{{ site.data.project-progress.iam.summary }}
+
+The [learning and build record]({{ '/identity-before-detection/learning-and-build-record/' | relative_url }}) shows how the Microsoft Learn topics connect to practical changes and checks. The [journal]({{ '/journal/' | relative_url }}) records updates alongside the detailed walkthroughs.
+
+## What goes into a write-up
+
+I explain the problem, the choices and the configuration, then record the test and what I learned. Design work is identified as design. A configuration screenshot and a successful end-user test are different results, and I keep that distinction clear.
+
+Screenshots come from the actual work. I publish approved images with sensitive details redacted, while retaining enough context to make them useful. Test identities can appear by name; credentials and private tenant, billing and personal details stay out of the public pages.
 
 ## Get in touch
 
