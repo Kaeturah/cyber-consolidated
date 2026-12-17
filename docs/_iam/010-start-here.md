@@ -14,7 +14,7 @@ permalink: /identity-before-detection/start-here/
 
 Via Wash is a laundry pickup and delivery business in development. Its customer application was already being built when I started looking at the IT behind it: employee accounts, access, devices, support and security.
 
-I’m using that business context to build and test an environment in a Microsoft lab. Sarah Eze is a test identity representing an Operations Store Assistant. The work is practical, but it is not a production customer deployment.
+I’m using that business context to build and test an environment in a Microsoft lab. Sarah is a test identity representing an Operations Store Assistant. The work is practical, but it is not a production customer deployment.
 
 ## How to find your way around
 

@@ -15,25 +15,25 @@ next_action_url: /identity-before-detection/learning-and-build-record/
 
 When a new Store Assistant joins Via Wash, IT needs more than a name. The account has to identify the person and record the job and location that will shape their access.
 
-I used **Sarah Eze** as a lab identity for this scenario: a Store Assistant working at **London - Stratford Branch** in **Operations**. This walkthrough covers the account itself. Access, authentication and device preparation follow as separate parts of her onboarding.
+I used **Sarah** as a fictional employee in the Via Wash enterprise lab for this scenario: a Store Assistant working at **London - Stratford Branch** in **Operations**. This walkthrough covers the account itself. Access, authentication and device preparation follow as separate parts of her onboarding.
 
 ## Choosing the sign-in and display names
 
-In Entra’s **Create new user** flow, I entered `sarah.eze` as the user principal name, or UPN, and **Sarah Eze** as the display name. The UPN is the sign-in identifier; the display name is what colleagues see.
+In Entra’s **Create new user** flow, I set a user principal name (UPN) for sign-in and a display name for the directory.
 
-I kept the mail nickname derived from the UPN, left the account enabled and used the auto-generated password option. The tenant part of the name is redacted and the password remains masked. Creating an email-shaped sign-in name does not create or verify a mailbox.
+I kept the mail nickname derived from the UPN, left the account enabled and used the auto-generated password option. The evidence masks the sign-in and display values, the tenant details and the password. Creating an email-shaped sign-in name does not create or verify a mailbox.
 
-{% include evidence.html image="/assets/evidence/vw-entra-001-create-user-basics-2026-10-29.png" title="Sarah’s sign-in name, display name and initial account settings." alt="Create new user Basics tab for Sarah Eze. The UPN begins sarah.eze, its tenant domain is redacted, the password is masked and auto-generated, and the account is enabled." %}
+{% include evidence.html image="/assets/evidence/vw-entra-001-create-user-basics-2026-10-29.png" title="Sarah’s sign-in name, display name and initial account settings." alt="Create new user Basics tab. The identity values are redacted, the password is masked and auto-generated, and the account is enabled." %}
 
 ## Recording her place in Via Wash
 
-On **Properties**, I selected **Member** because Sarah represents an employee within the organisation. I entered **Store Assistant** as the job title, **Via Wash** as the company, **Employee** as the employee type and `VW-EMP-001` as the test employee ID.
+On **Properties**, I selected **Member** because Sarah represents an employee within the organisation. I entered **Store Assistant** as the job title, **Via Wash** as the company, **Employee** as the employee type and a test employee ID, which is redacted in the evidence.
 
 I put **London - Stratford Branch** in **Office location**. Sarah belongs to Operations wherever she works; the branch describes her location. I left the manager and hire date blank because those details had not been established.
 
 The capture also records a mistake: I entered **Store Operations** in the Department field. The department name in the business model is **Operations**. That value still needs a documented correction before it is used in a department-based membership rule.
 
-{% include evidence.html image="/assets/evidence/vw-entra-002-create-user-properties-2026-10-29.png" title="The employee profile, including the Department value that needs correcting to Operations." alt="Sarah Eze’s Properties: Member, Store Assistant, Via Wash, Department Store Operations, employee ID VW-EMP-001, Employee, and office location London - Stratford Branch. Hire date and manager are blank." %}
+{% include evidence.html image="/assets/evidence/vw-entra-002-create-user-properties-2026-10-29.png" title="The employee profile, including the Department value that needs correcting to Operations." alt="Sarah’s Properties: Member, Store Assistant, Via Wash, Department Store Operations, employee ID redacted, Employee, and office location London - Stratford Branch. Hire date and manager are blank." %}
 
 ## Keeping access as a separate decision
 
@@ -47,14 +47,14 @@ A Store Assistant should receive access appropriate to that job, so there needs 
 
 I reviewed the details, selected **Create** and received Entra’s success notification. I then checked **All users**, where Sarah appeared as a **Member**.
 
-{% include evidence.html image="/assets/evidence/vw-entra-006-user-list-2026-10-29.png" title="Sarah Eze appears in All users as a Member after creation." alt="Entra All users list showing Sarah Eze as a Member. The tenant portion of her UPN and the unrelated account are redacted." %}
+{% include evidence.html image="/assets/evidence/vw-entra-006-user-list-2026-10-29.png" title="Sarah appears in All users as a Member after creation." alt="Entra All users list showing Sarah as a Member. The identity fields and the unrelated account are redacted." %}
 
 <details class="supporting-evidence" markdown="1">
 <summary>View the review screen and creation confirmation</summary>
 
-{% include evidence.html image="/assets/evidence/vw-entra-004-create-user-review-2026-10-29.png" title="The final review before submitting Sarah’s account." alt="Review and create shows Sarah’s account and employee details, including Department Store Operations and no selected assignments. Tenant information and password are masked." %}
+{% include evidence.html image="/assets/evidence/vw-entra-004-create-user-review-2026-10-29.png" title="The final review before submitting Sarah’s account." alt="Review and create shows Sarah’s account and employee details, including Department Store Operations and no selected assignments. Identity values, tenant information and the password are masked." %}
 
-{% include evidence.html image="/assets/evidence/vw-entra-005-create-user-success-2026-10-29.png" title="Entra confirms that Sarah Eze was successfully created." alt="Microsoft Entra notification stating Successfully created user Sarah Eze." %}
+{% include evidence.html image="/assets/evidence/vw-entra-005-create-user-success-2026-10-29.png" title="Entra confirms that Sarah was successfully created." alt="Microsoft Entra success notification with the identity value redacted." %}
 
 </details>
 

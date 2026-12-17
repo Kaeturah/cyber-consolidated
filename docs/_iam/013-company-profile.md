@@ -57,7 +57,7 @@ Customers sign in to the Via Wash app, not to the company’s Microsoft environm
 
 ## The first test identity
 
-I created **Sarah Eze** as a test identity in the Microsoft lab. Sarah represents a new **Store Assistant** joining the business at the London - Stratford Branch. The account is a Member and is marked as an Employee; it is a test record, not a production employee.
+I created **Sarah** as a test identity in the Microsoft lab. Sarah represents a new **Store Assistant** joining the business at the London - Stratford Branch. The account is a Member and is marked as an Employee; it is a test record, not a production employee.
 
 One detail needs correcting before this identity is used to test access: the account’s Department field currently says **Store Operations**, while Via Wash’s agreed department name is **Operations**. The branch belongs in Office location. I have recorded the discrepancy in the [user-creation walkthrough]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}), alongside the creation and user-list screenshots.
 

@@ -7,7 +7,7 @@ tags: [Entra ID, Identity, Documentation]
 related: /identity-before-detection/learning-and-build-record/
 related_title: Learning and build record
 ---
-The account-creation captures dated 29 October show Sarah Eze in Entra as a Member. Sarah represents a Store Assistant joining Via Wash’s Operations team at Stratford. That gives the identity work a person and a job to follow through the environment.
+The account-creation captures dated 29 October show Sarah in Entra as a Member. Sarah represents a Store Assistant joining Via Wash’s Operations team at Stratford. That gives the identity work a person and a job to follow through the environment.
 
 One detail needs correcting: the profile says Store Operations, while the department in the Via Wash model is Operations. The next practical work also involves the existing groups. I need to understand their purposes before choosing the membership and access appropriate to Sarah.
 

@@ -7,12 +7,12 @@ status: Documented
 summary: Meet the business behind the project, and why its IT is being built carefully, in stages, before anything goes live.
 updated: 2026-10-18
 permalink: /identity-before-detection/start-here/meet-via-wash/
-headline: A real business, with its IT still to build.
+headline: A simulated enterprise, with IT to build.
 ---
 
 ## The business behind the project
 
-Via Wash collects people’s laundry and dry cleaning, cleans it, and brings it back. It is starting in London, with the aim of growing into more areas as it finds its feet.
+Via Wash is the simulated enterprise used in this lab. The scenario follows a London laundry pickup and delivery business as it grows into new areas.
 
 Customers deal with Via Wash through an app. They sign up, save their pickup and delivery addresses, choose the services they need and place an order. I started building that app in September 2026, before this documentation project began, so the customer application and its requirements already existed when I began this IT journey.
 

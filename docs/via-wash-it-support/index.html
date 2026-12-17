@@ -1,0 +1,22 @@
+---
+layout: project
+title: Via Wash — IT Support & Infrastructure
+collection: via_wash_it
+slug: via-wash-it-support
+start_label: Read Virtual Infrastructure Foundation
+topic: IT support & infrastructure
+order: 3
+nav: projects
+summary: A Windows support lab for Via Wash, with a deployed Active Directory domain controller and a workstation planned for employee sign-in and access testing.
+description: Enterprise infrastructure case studies for a simulated laundry business, from virtual server preparation to Active Directory, DNS and time synchronisation.
+---
+
+<h2>A support environment for Via Wash</h2>
+<p>When an employee in Operations cannot sign in, the service desk needs to check the workstation, its ability to find the domain and the employee’s account. Via Wash is a simulated enterprise. Its local Windows lab provides the server side of that investigation. Its first domain controller runs Active Directory Domain Services and DNS, with the Windows Time Service synchronised to an external source.</p>
+<p>The separate <a href="{{ '/identity-before-detection/' | relative_url }}">Identity Before Detection</a> project documents identity and access management in the cloud. This project covers the local Windows environment and the services a support team will administer.</p>
+<h2 id="planned-work">Planned work</h2>
+<ol>
+  <li><strong>Employee and computer administration.</strong> Organise departments into organisational units, create employee accounts and grant resource access through security groups.</li>
+  <li><strong>Workstation validation.</strong> Join a Windows 11 client and test employee sign-in, Group Policy and authorised resource access from the workstation.</li>
+  <li><strong>Operational support.</strong> Test employee lifecycle changes, account troubleshooting and file and print access. A later DHCP exercise will check that only one service issues leases on the lab network.</li>
+</ol>

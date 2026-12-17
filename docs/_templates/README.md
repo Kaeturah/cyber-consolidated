@@ -20,7 +20,9 @@ Design notes use status: Planned. The other authoring values remain Documented, 
 
 ## Evidence
 
-Publish only approved screenshots, preserving the original pixels and redactions. Store them in assets/evidence with a clear descriptive name and date. Add their actual width and height to _data/evidence.json to reserve layout space.
+Follow the repository-wide [security and privacy review](../../SECURITY-REVIEW.md) before sharing any candidate.
+
+Publish only approved screenshots, preserving the original pixels and redactions. Store them in assets/evidence with a clear descriptive name. Include capture dates only when the release review approves them. Add their actual width and height to _data/evidence.json to reserve layout space.
 
 Use evidence.html with image, title and alt. Write one useful caption. Explain test outcomes and limitations in the article; avoid repeating an assessment form below every image. Without an approved image, the include displays a compact placeholder.
 
@@ -32,6 +34,6 @@ Keep the six departments consistent: Management, Finance, HR, Operations, Delive
 
 Use Microsoft lab for the environment and Via Wash for the business scenario. The records call the setup tenant Cyber Consolidated; a separate Via Wash tenant has not been verified. Confirm the directory in the portal before adding a definitive tenant inventory.
 
-A document's updated date records an editorial update. It does not establish a fresh tenant test. Keep the actual configuration and capture dates in the narrative.
+A document's updated date records an editorial update. It does not establish a fresh tenant test. Keep actual configuration and capture dates in the private evidence record. Include dates in public prose when they support the case and the release review approves them.
 
 Before publishing, check front matter and Liquid syntax, duplicate output paths, internal links and anchors, image paths, keyboard navigation, narrow layouts and the GitHub Pages build.
