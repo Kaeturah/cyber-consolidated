@@ -11,7 +11,7 @@ domain_email:
   summary: The custom domain serves this site and outbound business email has been tested. Inbound delivery and email authentication need fresh checks.
   next: Recheck DKIM and DMARC against current DNS, then record an inbound delivery test.
 via_wash_it:
-  latest_title: Building a Centralised Identity Infrastructure
-  latest_url: /via-wash-it-support/centralised-identity-infrastructure/
-  summary: VW-DC01 is the first domain controller in the Via Wash lab. Directory, DNS and time checks verified the server-side foundation. DCDiag reported two event-log test failures.
-  next: Organise departments, create employee accounts and define group-based access before testing from a domain-joined workstation.
+  latest_title: Employee Onboarding and Role-Based Access Management
+  latest_url: /via-wash-it-support/employee-onboarding-and-role-based-access-management/
+  summary: A Finance Assistant's domain account and AGDLP group nesting are recorded. PowerShell confirms the Finance SMB share and NTFS permissions.
+  next: Join a Windows 11 workstation and test the employee's sign-in, initial password change and authorised file access, including access denial for an unauthorised account.

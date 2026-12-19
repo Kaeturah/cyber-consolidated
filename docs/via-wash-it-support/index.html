@@ -7,8 +7,8 @@ start_label: Read Virtual Infrastructure Foundation
 topic: IT support & infrastructure
 order: 3
 nav: projects
-summary: A Windows support lab for Via Wash, with a deployed Active Directory domain controller and a workstation planned for employee sign-in and access testing.
-description: Enterprise infrastructure case studies for a simulated laundry business, from virtual server preparation to Active Directory, DNS and time synchronisation.
+summary: A Windows support lab for Via Wash, with Active Directory, employee onboarding and role-based access configured for a Finance file share. Workstation sign-in and access testing are planned.
+description: Enterprise infrastructure case studies for a simulated laundry business, from virtual server preparation to Active Directory, employee administration and authorised departmental access.
 ---
 
 <h2>A support environment for Via Wash</h2>
@@ -16,7 +16,7 @@ description: Enterprise infrastructure case studies for a simulated laundry busi
 <p>The separate <a href="{{ '/identity-before-detection/' | relative_url }}">Identity Before Detection</a> project documents identity and access management in the cloud. This project covers the local Windows environment and the services a support team will administer.</p>
 <h2 id="planned-work">Planned work</h2>
 <ol>
-  <li><strong>Employee and computer administration.</strong> Organise departments into organisational units, create employee accounts and grant resource access through security groups.</li>
+  <li><strong>Employee and computer administration.</strong> Build on the Finance onboarding and group-based access configuration as additional departments and computers are brought into the domain.</li>
   <li><strong>Workstation validation.</strong> Join a Windows 11 client and test employee sign-in, Group Policy and authorised resource access from the workstation.</li>
   <li><strong>Operational support.</strong> Test employee lifecycle changes, account troubleshooting and file and print access. A later DHCP exercise will check that only one service issues leases on the lab network.</li>
 </ol>
