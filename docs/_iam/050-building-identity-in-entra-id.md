@@ -12,7 +12,7 @@ short: Entra ID
 ---
 ## Sarah is joining Operations
 
-Sarah Eze represents a new Store Assistant at Via Wash’s London - Stratford Branch. In this scenario, HR provides the employee details and IT turns them into an account, suitable access and a prepared device.
+Sarah represents a new Store Assistant at Via Wash’s London - Stratford Branch. In this scenario, HR provides the employee details and IT turns them into an account, suitable access and a prepared device.
 
 I started with the account. Entra confirmed its creation, and Sarah appeared in the directory. The [walkthrough]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}) follows the details entered and the result.
 

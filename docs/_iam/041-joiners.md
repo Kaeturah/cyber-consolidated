@@ -9,7 +9,7 @@ updated: 2026-10-29
 permalink: /identity-before-detection/identity-lifecycle/joiners/
 ---
 
-{% include callout.html title="The first account exists; onboarding is not complete" text="Sarah Eze is now a test identity in the Microsoft lab. Her account has no group assignments, and sign-in, application access and device setup have not been tested. This page will follow the remaining steps as I build and verify them." %}
+{% include callout.html title="The first account exists; onboarding is not complete" text="Sarah is now a test identity in the Microsoft lab. Her account has no group assignments, and sign-in, application access and device setup have not been tested. This page will follow the remaining steps as I build and verify them." %}
 
 ## The problem
 

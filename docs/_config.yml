@@ -38,6 +38,8 @@ collections:
     output: true
   domain_email:
     output: true
+  via_wash_it:
+    output: true
 
 defaults:
   - scope:
@@ -64,6 +66,15 @@ defaults:
       project: domain-and-email
       project_title: Domain and Business Email
       project_url: /domain-and-email/
+  - scope:
+      path: ""
+      type: via_wash_it
+    values:
+      layout: chapter
+      nav: projects
+      project: via-wash-it-support
+      project_title: Via Wash — IT Support & Infrastructure
+      project_url: /via-wash-it-support/
   - scope:
       path: ""
       type: pages

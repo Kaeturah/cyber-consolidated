@@ -15,13 +15,13 @@ layout: default
   <div>
     <p class="dek">{{ page.summary }}</p>
     <p class="byline"><span>By {{ site.author }}</span></p>
-    <p class="intro-links"><a class="more" href="{{ first_topic.url | relative_url }}">Start here</a>{% if page.roadmap %}<a class="more" href="#roadmap">The six stages</a>{% endif %}</p>
+    <p class="intro-links"><a class="more" href="{{ first_topic.url | relative_url }}">{{ page.start_label | default: 'Start here' }}</a>{% if page.roadmap %}<a class="more" href="#roadmap">The six stages</a>{% endif %}</p>
   </div>
 </header>
 <div class="prose">{{ content }}</div>
 {% if snapshot %}
 <aside class="page project-snapshot" aria-label="Latest documented work">
-  <div><p class="label">Latest implementation record · {{ snapshot.recorded_on | date: '%-d %B %Y' }}</p><p>{{ snapshot.summary }}</p></div>
+  <div><p class="label">Latest implementation record{% if snapshot.recorded_on %} · {{ snapshot.recorded_on | date: '%-d %B %Y' }}{% endif %}</p><p>{{ snapshot.summary }}</p></div>
   <div><p><strong>Next:</strong> {{ snapshot.next }}</p>{% if page.collection == "iam" %}<a class="more" href="{{ '/identity-before-detection/learning-and-build-record/' | relative_url }}">Learning and build record</a>{% else %}<a class="more" href="{{ snapshot.latest_url | relative_url }}">Read the recorded work</a>{% endif %}</div>
 </aside>
 {% endif %}

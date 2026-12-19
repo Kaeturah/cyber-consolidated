@@ -34,5 +34,29 @@
   "/assets/evidence/vw-intune-003-windows-version-2026-10-20.png": {
     "width": 458,
     "height": 253
+  },
+  "/assets/evidence/via-wash-it-support/04-vm-hardware.png": {
+    "width": 911,
+    "height": 560
+  },
+  "/assets/evidence/via-wash-it-support/05-vm-dynamic-disk.png": {
+    "width": 916,
+    "height": 564
+  },
+  "/assets/evidence/via-wash-it-support/ad-review-options.png": {
+    "width": 763,
+    "height": 558
+  },
+  "/assets/evidence/via-wash-it-support/ad-prerequisite-check.png": {
+    "width": 761,
+    "height": 559
+  },
+  "/assets/evidence/via-wash-it-support/ad-promotion-in-progress.png": {
+    "width": 762,
+    "height": 562
+  },
+  "/assets/evidence/via-wash-it-support/ad-server-manager-roles.png": {
+    "width": 1068,
+    "height": 627
   }
 }

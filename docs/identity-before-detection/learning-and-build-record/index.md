@@ -24,7 +24,7 @@ The [Intune walkthrough]({{ '/identity-before-detection/preparing-the-environmen
 
 I discussed the difference between a sign-in name and display name, employee properties, Member and Guest identities, and the assignments available during user creation.
 
-I then [created Sarah Eze’s account]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}) for the Operations Store Assistant scenario. The captures dated **29 October 2026** show the values entered, creation confirmation and Sarah in the directory. They also record the Department discrepancy: **Store Operations** needs to be corrected to **Operations**.
+I then [created Sarah’s account]({{ '/identity-before-detection/building-identity-in-entra-id/creating-a-user/' | relative_url }}) for the Operations Store Assistant scenario. The captures dated **29 October 2026** show the values entered, creation confirmation and Sarah in the directory. They also record the Department discrepancy: **Store Operations** needs to be corrected to **Operations**.
 
 The creation is demonstrated. First sign-in and resource access have not been tested in that record. A completed knowledge check or quiz score has not been recorded.
 

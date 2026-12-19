@@ -29,7 +29,7 @@ layout: default
         {% if page.kind == "page" %}<li><a href="{{ this_topic.url | relative_url }}">{{ this_topic.title }}</a></li>{% endif %}
         <li><span aria-current="page">{{ page.title }}</span></li>
       </ol></nav>
-      <p class="kicker">{% if page.status == "Planned" %}Design note{% elsif page.kind == "topic" %}Topic guide{% else %}{{ this_topic.title }}{% endif %}</p>
+      <p class="kicker">{% if page.eyebrow %}{{ page.eyebrow }}{% elsif page.status == "Planned" %}Design note{% elsif page.kind == "topic" %}Topic guide{% else %}{{ this_topic.title }}{% endif %}</p>
       <h1>{{ page.headline | default: page.title }}</h1>
     </div>
     <div>

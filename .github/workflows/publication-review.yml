@@ -1,0 +1,60 @@
+name: Publication review
+
+"on":
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  publication:
+    name: Publication checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the proposed merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check source and outgoing Git history
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! node scripts/publication-review.mjs ci "$REVIEW_BASE" "$REVIEW_HEAD" >/dev/null 2>&1; then
+            echo "::error::Publication scan failed. Review the candidate locally for details."
+            exit 1
+          fi
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: false
+
+      - name: Build with GitHub Pages dependencies
+        env:
+          JEKYLL_ENV: production
+        run: |
+          if ! (bundle install && bundle exec jekyll build --source docs --destination "$RUNNER_TEMP/cyber-site") >/dev/null 2>&1; then
+            echo "::error::Jekyll build failed. Reproduce the build locally for details."
+            exit 1
+          fi
+          test -s "$RUNNER_TEMP/cyber-site/index.html"
+          test -s "$RUNNER_TEMP/cyber-site/projects/index.html"
+
+      - name: Check the generated website
+        run: |
+          if ! node scripts/publication-review.mjs output "$RUNNER_TEMP/cyber-site" >/dev/null 2>&1; then
+            echo "::error::Generated site failed the publication scan. Review the build locally for details."
+            exit 1
+          fi

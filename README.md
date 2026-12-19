@@ -13,3 +13,5 @@ The existing Jekyll site is served by GitHub Pages from docs on master. docs/CNA
 - docs/_legacy: retained source that is excluded from the site.
 
 All tracked files are public. Store credentials, private evidence and working notes outside the repository.
+
+Every publication requires the repository-wide [security and privacy review](SECURITY-REVIEW.md).
