@@ -1,13 +1,11 @@
 {% assign plist = site.pages | where: "layout", "project" | sort: "order" %}
 <ol class="project-list">
   {% for p in plist %}
-  {% assign snapshot = site.data.project-progress[p.collection] %}
   <li>
     <a class="project-card" href="{{ p.url | relative_url }}">
       <span class="kicker">{% if p.topic %}{{ p.topic }}{% else %}Project{% endif %}</span>
       <span class="project-title">{{ p.title }}</span>
       <span class="project-summary">{{ p.summary }}</span>
-      {% if snapshot %}<span class="project-latest">{{ snapshot.summary }}</span>{% endif %}
       <span class="project-open">Explore the project <span aria-hidden="true">↗</span></span>
     </a>
   </li>

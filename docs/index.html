@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Cyber Consolidated
-description: Franklin’s portfolio of IT support, identity, cloud and security projects, with the decisions, implementation and testing documented as the work develops.
+description: Franklin’s portfolio of IT support, identity, cloud and security projects, with technical decisions, implementation and verified outcomes.
 ---
 <section class="page portfolio-intro" aria-labelledby="portfolio-title">
   <p class="kicker">Franklin · IT, cloud &amp; security</p>
   <h1 id="portfolio-title">IT, cloud<br>&amp; security.</h1>
   <div class="portfolio-intro-copy">
-    <p class="dek">I’m Franklin. Cyber Consolidated brings together the systems I build, the problems I work through and what I learn along the way.</p>
-    <p>Each project has its own starting point. The write-ups follow the decisions, configuration and tests, with screenshots from the work and room to keep building.</p>
+    <p class="dek">I’m Franklin. Explore how I build and support IT systems through practical enterprise scenarios.</p>
+    <p>Each project starts with a business problem and follows the technical decisions through to real test results.</p>
     <p class="intro-links"><a class="more" href="#projects-title">Explore the projects</a><a class="more" href="{{ '/about/' | relative_url }}">About me</a></p>
   </div>
 </section>
@@ -16,15 +16,7 @@ description: Franklin’s portfolio of IT support, identity, cloud and security 
   <div class="section-head"><div><p class="label">The portfolio</p><h2 id="projects-title">Projects</h2></div><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></div>
   {% include project-list.html %}
 </section>
-<section class="page section journal-front" aria-labelledby="journal-title">
-  <div><p class="label">The work as it develops</p><h2 id="journal-title">From the journal</h2><p>Short updates alongside the detailed project pages.</p><a class="more" href="{{ '/journal/' | relative_url }}">All entries</a></div>
-  <ol class="latest-list">
-    {% for post in site.posts limit:3 %}
-    <li><a href="{{ post.url | relative_url }}"><time class="latest-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time><span class="latest-title">{{ post.title }}</span><span class="latest-summary">{{ post.summary }}</span></a></li>
-    {% endfor %}
-  </ol>
-</section>
 <section class="page section section--last about-strip" aria-labelledby="approach-title">
   <div><p class="label">How I work</p><h2 id="approach-title">Follow the decisions, then the result.</h2></div>
-  <div><p>I’m learning across IT support, identity, cloud and security. A useful write-up explains the problem, why I chose an approach, what happened when I tried it and what I need to investigate next.</p><p><a class="more" href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
+  <div><p>Each case study connects a practical business requirement to technical decisions, implementation and validation. Evidence distinguishes an implemented configuration from a successful end-user test.</p><p><a class="more" href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
 </section>

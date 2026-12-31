@@ -1,0 +1,9 @@
+{% assign dimensions = site.data.evidence[include.image] %}
+{% assign source = include.image | relative_url %}
+<figure class="evidence{% if include.single %} single{% endif %}">
+  <a class="image-trigger" href="{{ source }}" data-evidence-image aria-label="Enlarge screenshot: {{ include.title | escape }}">
+    <img src="{{ source }}" alt="{{ include.alt | escape }}"{% if dimensions %} width="{{ dimensions.width }}" height="{{ dimensions.height }}"{% endif %} loading="lazy" decoding="async">
+    <span class="zoom-label">Enlarge screenshot <span aria-hidden="true">↗</span></span>
+  </a>
+  <figcaption><strong class="fig-title">{{ include.title }}</strong>{{ include.caption }}</figcaption>
+</figure>

@@ -1,12 +1,12 @@
 <header class="masthead">
   <div class="page masthead-inner">
     <a class="wordmark" href="{{ '/' | relative_url }}">Cyber Consolidated</a>
-    <nav aria-label="Main">
+    <div class="header-controls"><nav aria-label="Main">
       <ul class="nav-list">
         <li><a href="{{ '/projects/' | relative_url }}"{% if page.nav == "projects" %} aria-current="page"{% endif %}>Projects</a></li>
-        <li><a href="{{ '/journal/' | relative_url }}"{% if page.nav == "journal" %} aria-current="page"{% endif %}>Journal</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.nav == "about" %} aria-current="page"{% endif %}>About</a></li>
       </ul>
     </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span class="theme-symbol" aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button></div>
   </div>
 </header>

@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign chapters = site.via_wash_it | sort: "order" %}
+{% assign previous_chapter = nil %}
+{% assign next_chapter = nil %}
+{% for chapter in chapters %}
+  {% if chapter.url == page.url %}
+    {% assign next_index = forloop.index0 | plus: 1 %}
+    {% assign next_chapter = chapters[next_index] %}
+    {% break %}
+  {% endif %}
+  {% assign previous_chapter = chapter %}
+{% endfor %}
+<div class="wrap case-study">
+  <nav class="project-line" aria-label="Project breadcrumb">
+    <a href="{{ '/projects/' | relative_url }}">Projects</a><span aria-hidden="true">/</span><a href="{{ '/via-wash-it-support/' | relative_url }}">Via Wash</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.eyebrow }}</span>
+  </nav>
+  <header class="hero">
+    <div>
+      <p class="kicker">{{ page.eyebrow }}</p>
+      <h1>{{ page.headline }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <p class="scenario">A simulated enterprise lab, built to practise real IT support responsibilities.</p>
+    </div>
+    <aside class="at-a-glance" aria-label="What was achieved">
+      <h2>At a glance</h2>
+      {% for fact in page.facts %}
+        <div class="fact"><span class="mark{% if fact.state == 'open' %} mark-open{% endif %}" aria-hidden="true">{% if fact.state == 'open' %}!{% else %}✓{% endif %}</span><div><strong>{{ fact.title }}</strong><small>{{ fact.note }}</small></div></div>
+      {% endfor %}
+    </aside>
+  </header>
+  <div class="layout">
+    <nav class="rail" aria-label="On this page">
+      <h2>In this chapter</h2>
+      <ul>{% for item in page.section_nav %}<li><a href="#{{ item.id }}">{{ item.label }}</a></li>{% endfor %}</ul>
+      <button type="button" class="technical-all" data-technical-all aria-expanded="false">Expand technical details</button>
+      <p class="rail-note">Read the case study first, then expand the configuration whenever you need it.</p>
+    </nav>
+    <article aria-label="{{ page.title }}">
+      {{ content }}
+      <nav class="chapter-pager" aria-label="Chapter navigation">
+        {% if previous_chapter %}<a class="prev" href="{{ previous_chapter.url | relative_url }}" rel="prev"><small>Previous chapter</small><strong>{{ previous_chapter.title }}</strong></a>{% endif %}
+        {% if next_chapter %}<a class="next" href="{{ next_chapter.url | relative_url }}" rel="next"><small>Next chapter</small><strong>{{ next_chapter.title }}</strong></a>{% endif %}
+        <a class="overview" href="{{ '/via-wash-it-support/' | relative_url }}"><strong>All Via Wash chapters</strong></a>
+      </nav>
+    </article>
+  </div>
+</div>

@@ -7,7 +7,7 @@ nav: about
 ---
 ## Hello, I’m Franklin
 
-I’m building my skills across IT support, identity, cloud and security. I learn by working through a problem, trying an approach and checking what actually happens.
+I work across IT support, identity, cloud and security, connecting business needs to practical implementations and their results.
 
 Cyber Consolidated gives that work a home. I want someone reading a project to understand the business need, the decisions I made and the result, including the parts that still need work.
 
@@ -17,13 +17,15 @@ A course explains one concept. A support problem reveals another. Building an ap
 
 [Identity Before Detection]({{ '/identity-before-detection/' | relative_url }}) uses Via Wash, a simulated laundry pickup and delivery enterprise, as its business context. Its customer application predates this IT project. The employee identities and infrastructure are being built in a Microsoft lab.
 
-[Domain and Business Email]({{ '/domain-and-email/' | relative_url }}) is a separate project about bringing Cyber Consolidated online: the domain, GitHub Pages and the business mailbox. Other projects will have their own place here as I choose to publish them.
+[Via Wash — IT Support & Infrastructure]({{ '/via-wash-it-support/' | relative_url }}) documents the separate Windows lab, from virtual infrastructure and Active Directory to employee devices and departmental access.
 
-## Where the work has reached
+## Project progress
 
 {{ site.data.project-progress.iam.summary }}
 
-The [learning and build record]({{ '/identity-before-detection/learning-and-build-record/' | relative_url }}) shows how the Microsoft Learn topics connect to practical changes and checks. The [journal]({{ '/journal/' | relative_url }}) records updates alongside the detailed walkthroughs.
+{{ site.data.project-progress.via_wash_it.summary }}
+
+Explore the two projects for the implementation details and evidence.
 
 ## What goes into a write-up
 

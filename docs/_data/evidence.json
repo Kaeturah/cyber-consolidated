@@ -58,5 +58,25 @@
   "/assets/evidence/via-wash-it-support/ad-server-manager-roles.png": {
     "width": 1068,
     "height": 627
+  },
+  "/assets/evidence/via-wash-it-support/domain-workstation-session.png": {
+    "width": 650,
+    "height": 545
+  },
+  "/assets/evidence/via-wash-it-support/finance-share-denied.png": {
+    "width": 520,
+    "height": 195
+  },
+  "/assets/evidence/via-wash-it-support/password-change-required.png": {
+    "width": 794,
+    "height": 515
+  },
+  "/assets/evidence/via-wash-it-support/account-lockout.png": {
+    "width": 702,
+    "height": 519
+  },
+  "/assets/evidence/via-wash-it-support/disabled-account-sign-in.png": {
+    "width": 507,
+    "height": 180
   }
 }

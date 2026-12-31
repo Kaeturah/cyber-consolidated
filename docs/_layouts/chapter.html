@@ -20,10 +20,23 @@ layout: default
 {% else %}
   {% assign next = steps | first %}
 {% endif %}
+{% if page.collection == "via_wash_it" %}
+  {% assign prev = nil %}
+  {% assign next = nil %}
+  {% for chapter in topics %}
+    {% if chapter.url == page.url %}
+      {% assign next_idx = forloop.index0 | plus: 1 %}
+      {% assign next = topics[next_idx] %}
+      {% break %}
+    {% endif %}
+    {% assign prev = chapter %}
+  {% endfor %}
+{% endif %}
 <article>
   <header class="page headline">
     <div>
       <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
         <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
         <li><a href="{{ page.project_url | relative_url }}">{{ page.project_title }}</a></li>
         {% if page.kind == "page" %}<li><a href="{{ this_topic.url | relative_url }}">{{ this_topic.title }}</a></li>{% endif %}
@@ -34,7 +47,7 @@ layout: default
     </div>
     <div>
       <p class="dek">{{ page.summary }}</p>
-      <p class="byline"><span>By {{ site.author }}</span><span>{% include read-time.html text=content %}</span>{% if page.updated %}<time datetime="{{ page.updated | date: '%Y-%m-%d' }}">Updated {{ page.updated | date: '%-d %b %Y' }}</time>{% endif %}</p>
+      <p class="byline"><span>By {{ site.author }}</span><span>{% include read-time.html text=content %}</span></p>
     </div>
   </header>
   {% include article-contents.html html=content %}
@@ -55,9 +68,9 @@ layout: default
   <aside class="measure continuation"><p class="label">Where this continues</p><p>{{ page.next_action }}</p>{% if page.next_action_url %}<a href="{{ page.next_action_url | relative_url }}">See the learning and build record</a>{% endif %}</aside>
   {% endif %}
   {% if prev or next %}
-  <div class="measure"><nav class="pager" aria-label="Reading order within this topic">
-    {% if prev %}<a class="prev" href="{{ prev.url | relative_url }}" rel="prev"><span class="label">{% if prev.kind == "topic" %}Back to the topic{% else %}Previous article{% endif %}</span><span class="pager-title">{{ prev.title }}</span></a>{% endif %}
-    {% if next %}<a class="next" href="{{ next.url | relative_url }}" rel="next"><span class="label">Next in this topic</span><span class="pager-title">{{ next.title }}</span></a>{% endif %}
+  <div class="measure"><nav class="pager" aria-label="{% if page.collection == 'via_wash_it' %}Chapter navigation{% else %}Reading order within this topic{% endif %}">
+    {% if prev %}<a class="prev" href="{{ prev.url | relative_url }}" rel="prev"><span class="label">{% if page.collection == "via_wash_it" %}Previous chapter{% elsif prev.kind == "topic" %}Back to the topic{% else %}Previous article{% endif %}</span><span class="pager-title">{{ prev.title }}</span></a>{% endif %}
+    {% if next %}<a class="next" href="{{ next.url | relative_url }}" rel="next"><span class="label">{% if page.collection == "via_wash_it" %}Next chapter{% else %}Next in this topic{% endif %}</span><span class="pager-title">{{ next.title }}</span></a>{% endif %}
   </nav></div>
   {% endif %}
   <nav class="page series-tree" aria-labelledby="tree-heading">
