@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{% if page.collection == "via_wash_it" %}
+{% include via-wash-overview.html %}
+{% else %}
 {% assign docs = site[page.collection] | sort: "order" %}
 {% assign topics = docs | where: "kind", "topic" %}
 {% assign steps_all = docs | where: "kind", "page" %}
@@ -21,8 +24,8 @@ layout: default
 <div class="prose">{{ content }}</div>
 {% if snapshot %}
 <aside class="page project-snapshot" aria-label="Latest documented work">
-  <div><p class="label">Latest implementation record{% if snapshot.recorded_on %} · {{ snapshot.recorded_on | date: '%-d %B %Y' }}{% endif %}</p><p>{{ snapshot.summary }}</p></div>
-  <div><p><strong>Next:</strong> {{ snapshot.next }}</p>{% if page.collection == "iam" %}<a class="more" href="{{ '/identity-before-detection/learning-and-build-record/' | relative_url }}">Learning and build record</a>{% else %}<a class="more" href="{{ snapshot.latest_url | relative_url }}">Read the recorded work</a>{% endif %}</div>
+  <div><p class="label">Implementation outcome</p><p>{{ snapshot.summary }}</p></div>
+  <div><p><strong>Remaining:</strong> {{ snapshot.next }}</p>{% if page.collection == "iam" %}<a class="more" href="{{ '/identity-before-detection/learning-and-build-record/' | relative_url }}">Learning and build record</a>{% else %}<a class="more" href="{{ snapshot.latest_url | relative_url }}">Read the case study</a>{% endif %}</div>
 </aside>
 {% endif %}
 <section class="page contents" aria-labelledby="contents-title">
@@ -38,3 +41,5 @@ layout: default
   </ol>
 </section>
 {% if page.roadmap %}{% include roadmap.html %}{% endif %}
+
+{% endif %}

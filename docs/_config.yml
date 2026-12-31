@@ -3,10 +3,10 @@
 # You normally only need to edit content files, not this one.
 
 title: Cyber Consolidated
-tagline: IT, identity, cloud and security, documented step by step
+tagline: IT, cloud and security — implementation and evidence
 description: >-
   A technical portfolio of IT support, identity, cloud and security projects,
-  documented as they are built, with evidence for every claim.
+  with implementation decisions, configuration and validation.
 author: Franklin
 email: franklin@cyber-consolidated.com
 github: Kaeturah
@@ -20,15 +20,8 @@ kramdown:
   hard_wrap: false
 
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-
-# Journal updates live in _posts as YYYY-MM-DD-title.md
-permalink: /journal/:year/:month/:title/
-
-feed:
-  path: feed.xml
 
 # Each project is a collection of numbered chapters (01-, 02-, ...).
 # To add a project: add a collection here, a defaults block below, a folder
@@ -36,18 +29,10 @@ feed:
 collections:
   iam:
     output: true
-  domain_email:
-    output: true
   via_wash_it:
     output: true
 
 defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
-      nav: journal
   - scope:
       path: ""
       type: iam
@@ -59,18 +44,9 @@ defaults:
       project_url: /identity-before-detection/
   - scope:
       path: ""
-      type: domain_email
-    values:
-      layout: chapter
-      nav: projects
-      project: domain-and-email
-      project_title: Domain and Business Email
-      project_url: /domain-and-email/
-  - scope:
-      path: ""
       type: via_wash_it
     values:
-      layout: chapter
+      layout: via-wash-chapter
       nav: projects
       project: via-wash-it-support
       project_title: Via Wash — IT Support & Infrastructure

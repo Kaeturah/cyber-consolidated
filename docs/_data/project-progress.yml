@@ -4,14 +4,8 @@ iam:
   latest_url: /identity-before-detection/building-identity-in-entra-id/creating-a-user/
   summary: Sarah’s account has been created in Entra. The Intune enrolment scope is saved; device enrolment and access tests are still ahead.
   next: Inspect the existing groups, agree Sarah’s access, then configure and test membership.
-domain_email:
-  recorded_on: 2026-10-18
-  latest_title: Domain, mailbox and delivery checks
-  latest_url: /domain-and-email/getting-online/business-email/
-  summary: The custom domain serves this site and outbound business email has been tested. Inbound delivery and email authentication need fresh checks.
-  next: Recheck DKIM and DMARC against current DNS, then record an inbound delivery test.
 via_wash_it:
-  latest_title: Employee Onboarding and Role-Based Access Management
-  latest_url: /via-wash-it-support/employee-onboarding-and-role-based-access-management/
-  summary: A Finance Assistant's domain account and AGDLP group nesting are recorded. PowerShell confirms the Finance SMB share and NTFS permissions.
-  next: Join a Windows 11 workstation and test the employee's sign-in, initial password change and authorised file access, including access denial for an unauthorised account.
+  latest_title: Employee Account Support and Offboarding
+  latest_url: /via-wash-it-support/employee-account-support-and-offboarding/
+  summary: Password-change enforcement, account lockout and disabled-account sign-in denial were observed. Recovery after password reset and manual unlock, and Finance group membership removal, were confirmed by the lab operator.
+  next: Workstation policy validation, post-offboarding resource access and existing session termination remain untested.

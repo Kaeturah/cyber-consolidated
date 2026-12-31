@@ -1,0 +1,28 @@
+{% assign chapters = site.via_wash_it | sort: "order" %}
+<div class="wrap case-study">
+  <nav class="project-line" aria-label="Project breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/projects/' | relative_url }}">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Via Wash</span></nav>
+  <header class="vw-project-hero">
+    <p class="kicker">IT Support &amp; Infrastructure</p>
+    <h1>Via Wash — the IT behind an enterprise</h1>
+    <p class="lead">From the server that handles employee sign-in to the workstation on someone’s desk, explore how a simulated business builds and supports its Windows environment.</p>
+    <p class="scenario">A practical lab with recorded configurations, real test evidence and clearly identified limitations.</p>
+  </header>
+  <div class="vw-project-main">
+    <section aria-labelledby="chapters-title">
+      <h2 id="chapters-title">Explore the case studies</h2>
+      <ol class="vw-chapters">
+        {% for chapter in chapters %}
+        <li><a href="{{ chapter.url | relative_url }}"><span><strong>{{ chapter.title }}</strong><span>{{ chapter.summary }}</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        {% endfor %}
+      </ol>
+      <p class="vw-project-note">The separate <a href="{{ '/identity-before-detection/' | relative_url }}">Identity Before Detection</a> project covers cloud identity and access management. This project covers the Windows infrastructure and day-to-day employee IT support.</p>
+    </section>
+    <aside class="at-a-glance" aria-label="Project outcomes">
+      <h2>What the lab demonstrates</h2>
+      <div class="fact"><span class="mark" aria-hidden="true">✓</span><div><strong>Server and directory services</strong><small>Active Directory, DNS and time checks recorded; health findings remain open.</small></div></div>
+      <div class="fact"><span class="mark" aria-hidden="true">✓</span><div><strong>Employee onboarding</strong><small>Windows domain sign-in and role-based Finance access tested.</small></div></div>
+      <div class="fact"><span class="mark" aria-hidden="true">✓</span><div><strong>Account support and leavers</strong><small>Password-change, lockout and disabled-account denial observed.</small></div></div>
+      <div class="fact" id="planned-work"><span class="mark mark-open" aria-hidden="true">!</span><div><strong>Still to validate</strong><small>Workstation policies, session termination and file access after group removal.</small></div></div>
+    </aside>
+  </div>
+</div>
